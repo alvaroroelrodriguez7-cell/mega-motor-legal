@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina · Canal de YouTube</title>
+<style>
+/* Oficina del canal: misma línea visual que Mega Motor (morado de acento, tarjetas sobrias) */
+:root {
+  --bg: #f6f7fb; --paper: #fff; --ink: #161a2b; --muted: #5b6380; --line: #dfe3ee; --accent: #5b3fd6;
+  --chip: #eef0fb; --ok: #1a8f5a; --warn: #b26b00; --alarm: #d1263b;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0d18; --paper: #12152a; --ink: #e9ecfb; --muted: #9aa2c4; --line: #262b48; --accent: #9d8bff;
+          --chip: #1b2040; --ok: #4fd39a; --warn: #ffb547; --alarm: #ff6b7d; color-scheme: dark }
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 32px) 64px; display: grid; gap: 20px }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px }
+.eyebrow { font: 600 12px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--accent) }
+h1 { margin: 2px 0 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.02em; line-height: 1.1 }
+.sub { color: var(--muted) }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+         background: var(--chip); color: var(--accent); margin-left: 8px; vertical-align: middle }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px }
+button { font: 600 14px var(--body); border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+         padding: 8px 14px; border-radius: 10px; cursor: pointer }
+button.principal { background: var(--accent); border-color: var(--accent); color: #fff }
+button:disabled { opacity: .5; cursor: progress }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.estado-trabajo { color: var(--muted); font-size: 14px; min-height: 21px }
+section { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; min-width: 0 }
+h2 { margin: 0 0 12px; font-size: 17px }
+.grid2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr } }
+.equipo { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)) }
+.mesa { border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 6px; align-content: start;
+        background: var(--bg) }
+.mesa .cab { display: flex; align-items: center; gap: 10px }
+.avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+          color: #fff; background: var(--accent); flex: none; position: relative }
+.avatar[data-activo="1"]::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px;
+          border-radius: 50%; background: var(--ok); border: 2px solid var(--bg) }
+.mesa .num { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase }
+.mesa .nom { font-weight: 700 }
+.mesa .ult { font-size: 13px; color: var(--muted); overflow-wrap: anywhere }
+.pend { font-size: 12px; font-weight: 600; color: var(--warn) }
+.alarmas { display: grid; gap: 8px }
+.alarma { border-left: 4px solid var(--alarm); background: var(--bg); padding: 8px 12px; border-radius: 8px; font-size: 14px;
+          overflow-wrap: anywhere; white-space: pre-line }
+.alarma a { color: var(--accent) }
+.vacio { color: var(--muted); font-size: 14px }
+.nicho { display: grid; grid-template-columns: minmax(120px, 190px) 1fr auto; gap: 10px; align-items: center; font-size: 14px;
+         padding: 3px 0 }
+.nicho .barra { height: 10px; border-radius: 5px; background: var(--chip); overflow: hidden }
+.nicho .barra i { display: block; height: 100%; background: var(--muted); border-radius: 5px }
+.nicho.canal { font-weight: 700 }
+.nicho.canal .barra i { background: var(--accent) }
+.nicho .v { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px }
+.prods { display: grid; gap: 12px }
+.prod { display: grid; grid-template-columns: 160px 1fr; gap: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 10px }
+.prod img { width: 160px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: var(--chip) }
+.prod .t { font-weight: 700; overflow-wrap: anywhere }
+.prod .m { font-size: 13px; color: var(--muted) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--chip) }
+.chip.mal { color: var(--alarm); font-weight: 600 }
+.chip.bien { color: var(--ok); font-weight: 600 }
+@media (max-width: 560px) { .prod { grid-template-columns: 1fr } .prod img { width: 100% } }
+.lista { display: grid; gap: 6px; max-height: 420px; overflow: auto; font-size: 13px }
+.linea { display: grid; grid-template-columns: 52px 74px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line) }
+.linea .h { color: var(--muted); font-variant-numeric: tabular-nums }
+.linea .q { font-weight: 600 }
+.linea.alarma-n .x, .linea.error .x { color: var(--alarm) }
+.linea.aviso .x { color: var(--warn) }
+.linea.ok .x { color: var(--ok) }
+.msg { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px }
+.msg .de { font-weight: 600 }
+.msg.alta .de::after, .msg.alarma .de::after { content: " · urgente"; color: var(--alarm) }
+.msg .c { color: var(--muted); overflow-wrap: anywhere }
+.leccion { font-size: 14px; padding: 6px 0; border-bottom: 1px solid var(--line) }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Oficina del canal</div>
+      <h1 id="canal">Canal de YouTube</h1>
+      <div class="sub" id="nicho">Sin nicho elegido todavía</div>
+    </div>
+    <div style="display:grid;gap:8px;justify-items:end">
+      <div class="acciones">
+        <button data-accion="tendencias">Buscar tendencias</button>
+        <button data-accion="producir" class="principal">Producir vídeo</button>
+        <button data-accion="retencion">Revisar retención</button>
+        <button data-accion="avisos">Atender avisos</button>
+        <button data-accion="miniaturas">Rotar miniaturas</button>
+        <button data-accion="jornada">Jornada completa</button>
+      </div>
+      <div class="estado-trabajo" id="trabajo" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>El equipo</h2>
+    <div class="equipo" id="equipo"></div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>Alarmas</h2>
+      <div class="alarmas" id="alarmas"></div>
+    </section>
+    <section>
+      <h2>Tendencias por nicho</h2>
+      <div id="ranking"></div>
+      <div class="sub" id="horas" style="font-size:13px;margin-top:10px"></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Producciones</h2>
+    <div class="prods" id="prods"></div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>Bitácora</h2>
+      <div class="lista" id="bitacora"></div>
+    </section>
+    <section>
+      <h2>Buzón entre el equipo</h2>
+      <div class="lista" id="buzon"></div>
+      <h2 style="margin-top:18px">Lecciones del guionista</h2>
+      <div id="lecciones"></div>
+    </section>
+  </div>
+</div>
+<script>
+const NUM = { tendencias: 1, guion: 2, voz: 3, animacion: 4, miniaturas: 5, studio: 6, retencion: 7 };
+const NOMBRES = { tendencias: "Lucía", guion: "Mateo", voz: "Sara", animacion: "Leo", miniaturas: "Vera",
+                  studio: "Hugo", retencion: "Nora", jefatura: "Tú" };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hora = iso => iso ? new Date(iso).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }) : "";
+const fecha = iso => iso ? new Date(iso).toLocaleString("es-ES", { weekday: "short", day: "numeric", month: "short",
+                                                                 hour: "2-digit", minute: "2-digit" }) : "—";
+const pct = v => v == null ? "—" : Math.round(v * 100) + " %";
+const archivo = ruta => "/archivo?ruta=" + encodeURIComponent(ruta);
+const num = n => Number(n || 0).toLocaleString("es-ES");
+
+function pintar(e) {
+  document.getElementById("canal").innerHTML = esc(e.canal.nombre || "Canal de YouTube") +
+    (e.demo ? '<span class="badge">modo demo · datos simulados</span>' : "");
+  document.getElementById("nicho").textContent = e.canal.nichos ?
+    "Nicho: " + e.canal.nichos.join(", ") + " · elegido por ser el de más tendencia" : "Sin nicho elegido todavía";
+
+  const t = e.trabajo;
+  document.getElementById("trabajo").textContent = t.accion ? `Trabajando en «${t.accion}»…` :
+    (t.error ? "Último error: " + t.error : "");
+  document.querySelectorAll("button[data-accion]").forEach(b => b.disabled = !!t.accion);
+
+  const ahora = new Date(e.ahora);
+  document.getElementById("equipo").innerHTML = e.equipo.map(m => {
+    const activo = m.ultima && (ahora - new Date(m.ultima.cuando)) < 90e3;
+    return `<div class="mesa"><div class="cab"><div class="avatar" data-activo="${activo ? 1 : 0}">${esc(m.nombre[0])}</div>
+      <div><div class="num">${NUM[m.clave]} · ${esc(m.puesto)}</div><div class="nom">${esc(m.nombre)}</div></div></div>
+      <div class="ult">${m.ultima ? esc(hora(m.ultima.cuando) + " · " + m.ultima.texto) : "Sin actividad todavía"}</div>
+      ${m.pendientes ? `<div class="pend">${m.pendientes} mensaje${m.pendientes > 1 ? "s" : ""} pendiente${m.pendientes > 1 ? "s" : ""}</div>` : ""}</div>`;
+  }).join("");
+
+  const alarmas = e.buzon.filter(m => m.prioridad === "alarma").slice(0, 6);
+  document.getElementById("alarmas").innerHTML = alarmas.length ? alarmas.map(a =>
+    `<div class="alarma"><strong>${esc(a.asunto)}</strong> <span class="sub">· ${esc(fecha(a.cuando))}</span>\n${
+      esc(a.cuerpo.replace(/^🚨 [^\n]*\n/, "")).replace(/(https:\/\/youtu\.be\/[\w-]+)/, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>`
+  ).join("") : '<div class="vacio">Sin alarmas. Avisan cuando un vídeo hace 10 veces la media de su canal.</div>';
+
+  const tr = e.tendencias || {};
+  const rk = tr.ranking || [];
+  const max = Math.max(1, ...rk.map(r => r.puntuacion));
+  document.getElementById("ranking").innerHTML = rk.length ? rk.map(r =>
+    `<div class="nicho ${(e.canal.nichos || []).includes(r.nicho) ? "canal" : ""}"><span>${esc(r.nicho)}</span>
+      <span class="barra"><i style="width:${(r.puntuacion / max * 100).toFixed(1)}%"></i></span>
+      <span class="v">${num(r.puntuacion)} · ${r.virales} viral${r.virales === 1 ? "" : "es"}</span></div>`).join("")
+    : '<div class="vacio">Pulsa «Buscar tendencias».</div>';
+  const [horas, origen] = e.horas_audiencia || [[], ""];
+  document.getElementById("horas").textContent = horas.length ?
+    `Studio publica a las ${horas.map(h => h + ":00").join(" y ")} (según ${origen}).` : "";
+
+  document.getElementById("prods").innerHTML = e.producciones.length ? e.producciones.map(p => {
+    const r = p.retencion || {};
+    const r3 = r.al_3s;
+    const pm = p.prueba_miniaturas || {};
+    return `<div class="prod"><img src="${archivo(p.miniatura)}" alt="Miniatura ganadora" loading="lazy">
+      <div><div class="t">${esc(p.titulo)}</div>
+      <div class="m">Gancho: «${esc(p.gancho)}» · ${Math.round(p.duracion)} s · voz: ${esc(p.voz)} · guion: ${esc(p.guion_autor)}</div>
+      <div class="m">Publicación: ${esc(fecha(p.publicar_en))} · <a href="${archivo(p.video)}" target="_blank">ver vídeo</a>${
+        p.demo ? "" : ` · <a href="${esc(p.enlace)}" target="_blank" rel="noopener">YouTube</a>`}</div>
+      <div class="chips"><span class="chip">${p.escenas.length} escenas únicas</span>
+        <span class="chip">10 miniaturas · gana «${esc(p.miniaturas_ranking[0].texto)}» (${p.miniaturas_ranking[0].puntuacion})</span>
+        <span class="chip">Prueba real: ${pm.estado === "terminada" ? "terminada" : `finalista ${(pm.actual || 0) + 1}/${(pm.finalistas || []).length}`}</span>
+        ${r3 != null ? `<span class="chip ${r.avisado ? "mal" : "bien"}">Retención 3 s: ${pct(r3)}${r.avisado ? " · aviso al guionista" : ""}</span>` : '<span class="chip">Retención: esperando datos</span>'}
+        ${p.mejora_guion ? '<span class="chip bien">Guionista: analizado</span>' : ""}
+      </div></div></div>`;
+  }).join("") : '<div class="vacio">Aún no hay vídeos. Pulsa «Producir vídeo».</div>';
+
+  document.getElementById("bitacora").innerHTML = e.bitacora.map(b =>
+    `<div class="linea ${b.nivel === "alarma" ? "alarma-n" : esc(b.nivel)}"><span class="h">${hora(b.cuando)}</span>
+      <span class="q">${esc(b.miembro)}</span><span class="x">${esc(b.texto)}</span></div>`).join("") ||
+    '<div class="vacio">Sin actividad.</div>';
+
+  const buzon = e.buzon.filter(m => m.prioridad !== "alarma").slice(0, 30);
+  document.getElementById("buzon").innerHTML = buzon.map(m =>
+    `<div class="msg ${esc(m.prioridad)}"><div><span class="de">${esc(NOMBRES[m.de] || m.de)} → ${esc(NOMBRES[m.para] || m.para)}</span>
+      <span class="sub"> · ${esc(fecha(m.cuando))}${m.leido ? " · leído" : ""}</span></div>
+      <div>${esc(m.asunto)}</div><div class="c">${esc(m.cuerpo)}</div></div>`).join("") ||
+    '<div class="vacio">Sin mensajes.</div>';
+
+  document.getElementById("lecciones").innerHTML = e.lecciones.map(l =>
+    `<div class="leccion">${esc(l.leccion)}<div class="sub" style="font-size:12px">${esc(l.diagnostico)}</div></div>`).join("") ||
+    '<div class="vacio">Cuando Retención avise de un vídeo que pierde gente en el segundo 3, aquí aparece lo aprendido.</div>';
+}
+
+async function refrescar() {
+  try {
+    const r = await fetch("/api/estado");
+    pintar(await r.json());
+  } catch (err) {
+    document.getElementById("trabajo").textContent = "Sin conexión con la oficina (¿está abierto `python -m oficina panel`?)";
+  }
+}
+
+document.querySelectorAll("button[data-accion]").forEach(b => b.addEventListener("click", async () => {
+  const r = await fetch("/api/accion", { method: "POST", headers: { "Content-Type": "application/json" },
+                                         body: JSON.stringify({ accion: b.dataset.accion }) });
+  if (!r.ok) document.getElementById("trabajo").textContent = (await r.json()).error;
+  refrescar();
+}));
+
+refrescar();
+setInterval(refrescar, 2500);
+</script>
+</body>
+</html>
