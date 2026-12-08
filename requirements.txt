@@ -1,0 +1,11 @@
+# Núcleo (el modo demo funciona solo con esto + ffmpeg instalado)
+pillow>=10.1
+numpy>=1.26
+requests>=2.31
+
+# Guionista, miniaturas y kit del canal con IA (opcional: sin credenciales usan plantillas)
+anthropic>=2.18
+
+# YouTube real: tendencias, subida, miniaturas y retención
+google-api-python-client>=2.130
+google-auth-oauthlib>=1.2

@@ -1,0 +1,40 @@
+{
+  "canal": {
+    "idioma": "es",
+    "region": "ES",
+    "zona_horaria": "Europe/Madrid",
+    "formato": "short"
+  },
+  "nichos_candidatos": [
+    "curiosidades del mundo",
+    "misterios sin resolver",
+    "historia oscura",
+    "inteligencia artificial",
+    "finanzas personales",
+    "datos de ciencia",
+    "coches y motor",
+    "espacio y universo"
+  ],
+  "tendencias": {
+    "factor_alarma": 10,
+    "nichos_a_trabajar": 1
+  },
+  "guion": {
+    "duracion_segundos": 45,
+    "escenas": 8
+  },
+  "voz": {
+    "proveedor": "auto"
+  },
+  "animacion": {
+    "fondos": "procedural"
+  },
+  "studio": {
+    "horas_audiencia": [],
+    "videos_por_dia": 1
+  },
+  "retencion": {
+    "segundo_critico": 3,
+    "umbral": 0.7
+  }
+}

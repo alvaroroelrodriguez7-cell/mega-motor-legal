@@ -1,0 +1,8 @@
+# Oficina YouTube: datos locales, vídeos generados y credenciales
+datos/
+salida/
+secretos/
+config.json
+.env
+__pycache__/
+*.pyc
